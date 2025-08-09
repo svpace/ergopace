@@ -78,7 +78,7 @@ const selectionDecorationType = {
 // ============================================================================
 
 const version = "0.5.15",
-      preRelease = 1;
+  preRelease = 1;
 
 export const pkg = (modules: Builder.ParsedModule[]) => ({
 
@@ -126,7 +126,7 @@ export const pkg = (modules: Builder.ParsedModule[]) => ({
     "compile:watch": "npm run compile -- --watch --sourcemap",
     "compile-web": "npm run compile-base -- --outfile=out/web-extension.js --define:process.platform=\\\"web\\\" --define:process.env={}",
     "compile-web:watch": "npm run compile-web -- --watch --sourcemap",
-    "compile-tests": "globstar -- esbuild \"{src,test}/**/*.ts\" --target=es2021 --format=cjs --outdir=out --outbase=. --sourcemap",
+    "compile-tests": "esbuild 'src/**/*.ts' 'test/**/*.ts' --target=es2021 --format=cjs --outdir=out --outbase=. --sourcemap",
     "compile-tests:watch": "npm run compile-tests -- --watch",
 
     "test": "npm run compile -- --sourcemap && npm run compile-tests && node ./out/test/run.js",
@@ -142,28 +142,26 @@ export const pkg = (modules: Builder.ParsedModule[]) => ({
   },
 
   devDependencies: {
-    "@types/glob": "^7.2.0",
-    "@types/mocha": "^9.1.1",
-    "@types/node": "^17.0.33",
-    "@types/vscode": "^1.63.0",
-    "@typescript-eslint/eslint-plugin": "^5.23.0",
-    "@typescript-eslint/parser": "^5.23.0",
-    "@vscode/test-electron": "^2.1.3",
-    "@vscode/vsce": "^3.3.2",
-    "chokidar": "^3.5.3",
-    "dependency-cruiser": "^11.7.0",
-    "esbuild": "^0.18.4",
-    "eslint": "^8.15.0",
-    "glob": "^8.0.3",
-    "globstar": "^1.0.0",
-    "mocha": "^10.0.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.2.1",
+    "@types/vscode": "^1.102.0",
+    "@typescript-eslint/eslint-plugin": "^8.39.0",
+    "@typescript-eslint/parser": "^8.39.0",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.6.0",
+    "chokidar": "^4.0.3",
+    "dependency-cruiser": "^17.0.1",
+    "esbuild": "^0.25.8",
+    "eslint": "^9.33.0",
+    "glob": "^11.0.3",
+    "mocha": "^11.7.1",
     "source-map-support": "^0.5.21",
-    "ts-loader": "^9.3.1",
-    "ts-node": "^10.8.1",
-    "typescript": "^5.7.3",
-    "unexpected": "^13.0.0",
-    "web-tree-sitter": "^0.20.8",
-    "yaml": "^2.1.1",
+    "ts-loader": "^9.5.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2",
+    "unexpected": "^13.2.1",
+    "web-tree-sitter": "^0.25.8",
+    "yaml": "^2.8.1"
   },
 
   // VS Code-specific properties.

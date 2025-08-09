@@ -1,14 +1,14 @@
-import glob      from "glob";
-import Mocha     from "mocha";
+import { glob } from "glob";
+import Mocha from "mocha";
 import * as path from "path";
-import * as fs   from "fs/promises";
+import * as fs from "fs/promises";
 
 export async function run(testsRoot: string) {
   // Create the mocha test.
   const currentFile = (process.env["CURRENT_FILE"] ?? "").replace(/\\/g, "/"),
-        currentLine = process.env["CURRENT_LINE"] ? +process.env["CURRENT_LINE"] - 1 : undefined,
-        rootPath = path.join(__dirname, "../../.."),
-        mocha = new Mocha({ ui: "tdd", color: true, timeout: 0 });
+    currentLine = process.env["CURRENT_LINE"] ? +process.env["CURRENT_LINE"] - 1 : undefined,
+    rootPath = path.join(__dirname, "../../.."),
+    mocha = new Mocha({ ui: "tdd", color: true, timeout: 0 });
 
   if (process.env["MOCHA_REPORTER"]) {
     // Note: most reporters do not work due to
@@ -17,15 +17,7 @@ export async function run(testsRoot: string) {
     mocha.reporter(process.env["MOCHA_REPORTER"]);
   }
 
-  let files = await new Promise<readonly string[]>((resolve, reject) => {
-    glob("**/**.test.js", { cwd: testsRoot }, (err, matches) => {
-      if (err) {
-        return reject(err);
-      }
-
-      return resolve(matches);
-    });
-  });
+  let files = await glob("**/**.test.js", { cwd: testsRoot });
 
   if (currentFile === "test/README.md") {
     mocha.grep("ExpectedDocument#parse");
@@ -37,12 +29,12 @@ export async function run(testsRoot: string) {
 
       if (currentLine !== undefined) {
         const filePath = path.join(rootPath, "test/suite/commands", path.basename(currentFile)),
-              contents = await fs.readFile(filePath, "utf-8"),
-              lines = contents.split("\n");
+          contents = await fs.readFile(filePath, "utf-8"),
+          lines = contents.split("\n");
 
         for (let i = currentLine; i >= 0; i--) {
           const line = lines[i],
-                match = /^#+ (.+)$/.exec(line);
+            match = /^#+ (.+)$/.exec(line);
 
           if (match !== null) {
             mocha.grep(match[1] + "$");
@@ -64,8 +56,8 @@ export async function run(testsRoot: string) {
 
     if (currentLine !== undefined) {
       const filePath = path.join(rootPath, "src/api", currentFile.slice(8)),
-            contents = await fs.readFile(filePath, "utf-8"),
-            lines = contents.split("\n");
+        contents = await fs.readFile(filePath, "utf-8"),
+        lines = contents.split("\n");
       let direction = -1;
 
       if (/^[ /]+\*/.test(lines[currentLine])) {
@@ -74,7 +66,7 @@ export async function run(testsRoot: string) {
 
       for (let i = currentLine; i >= 0 && i < lines.length; i += direction) {
         const line = lines[i],
-              match = /^ *export function (\w+)/.exec(line);
+          match = /^ *export function (\w+)/.exec(line);
 
         if (match !== null) {
           mocha.grep(currentFile.slice(8) + ".+" + match[1]);
