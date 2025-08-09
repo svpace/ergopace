@@ -34,7 +34,7 @@ module.exports = {
     },
   ],
   rules: {
-    "indent": ["error", 2, {
+    "indent": ["error", "\t", {
       "CallExpression": { arguments: "first" },
       "FunctionDeclaration": { parameters: "first" },
       "FunctionExpression": { parameters: "first" },
@@ -65,7 +65,7 @@ module.exports = {
       },
     ],
     "multiline-ternary": ["error", "always-multiline"],
-    "no-tabs": "error",
+    //"no-tabs": "error",
     "no-trailing-spaces": "error",
     "no-unexpected-multiline": "error",
     "no-unneeded-ternary": "error",

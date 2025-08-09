@@ -101,7 +101,7 @@ suite("./test/suite/commands/switch-mode.md", function () {
     `);
   });
 
-  test("2 > insert-next-line-above", async function () {
+  test("2 > insert-next-ltest/suite/commands/switch-mode.test.tsine-above", async function () {
     // Set-up document to be in expected initial state.
     await ExpectedDocument.apply(editor, 6, String.raw`
       abc

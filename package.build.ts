@@ -85,15 +85,22 @@ export const pkg = (modules: Builder.ParsedModule[]) => ({
   // Common package.json properties.
   // ==========================================================================
 
-  name: "dance",
+  name: "ergopace",
   description: "Kakoune-inspired key bindings, modes, menus and scripting.",
   version,
   license: "ISC",
 
   author: {
-    name: "Grégoire Geis",
-    email: "opensource@gregoirege.is",
+    name: "Sérgio Pace",
+    email: "opensource@svpace.is"
   },
+
+  contributors: [
+    {
+      name: "Grégoire Geis",
+      email: "opensource@gregoirege.is"
+    }
+  ],
 
   repository: {
     type: "git",
@@ -115,23 +122,23 @@ export const pkg = (modules: Builder.ParsedModule[]) => ({
     "generate:watch": "ts-node ./meta.ts --watch",
 
     "compile-base": "esbuild src/extension.ts --bundle --external:vscode --external:child_process --target=es2021 --format=cjs --minify --keep-names",
-    "compile": "yarn run compile-base --outfile=out/extension.js",
-    "compile:watch": "yarn run compile --watch --sourcemap",
-    "compile-web": "yarn run compile-base --outfile=out/web-extension.js --define:process.platform=\\\"web\\\" --define:process.env={}",
-    "compile-web:watch": "yarn run compile-web --watch --sourcemap",
+    "compile": "npm run compile-base -- --outfile=out/extension.js",
+    "compile:watch": "npm run compile -- --watch --sourcemap",
+    "compile-web": "npm run compile-base -- --outfile=out/web-extension.js --define:process.platform=\\\"web\\\" --define:process.env={}",
+    "compile-web:watch": "npm run compile-web -- --watch --sourcemap",
     "compile-tests": "globstar -- esbuild \"{src,test}/**/*.ts\" --target=es2021 --format=cjs --outdir=out --outbase=. --sourcemap",
-    "compile-tests:watch": "yarn run compile-tests --watch",
+    "compile-tests:watch": "npm run compile-tests -- --watch",
 
-    "test": "yarn run compile --sourcemap && yarn run compile-tests && node ./out/test/run.js",
+    "test": "npm run compile -- --sourcemap && npm run compile-tests && node ./out/test/run.js",
 
-    "vscode:prepublish": "yarn run generate && yarn run compile && yarn run compile-web",
+    "vscode:prepublish": "npm run generate && npm run compile && npm run compile-web",
     "package": "vsce package --allow-star-activation",
     "publish": "vsce publish --allow-star-activation",
     "package:pre": `vsce package --allow-star-activation --pre-release --no-git-tag-version --no-update-package-json ${version.replace(/\d+$/, "$&" + preRelease.toString().padStart(3, "0"))}`,
     "publish:pre": `vsce publish --allow-star-activation --pre-release --no-git-tag-version --no-update-package-json ${version.replace(/\d+$/, "$&" + preRelease.toString().padStart(3, "0"))}`,
 
-    "package-helix:pre": `cd extensions/helix && yarn run package:pre`,
-    "publish-helix:pre": `cd extensions/helix && yarn run publish:pre`,
+    "package-helix:pre": `cd extensions/helix && npm run package:pre`,
+    "publish-helix:pre": `cd extensions/helix && npm run publish:pre`,
   },
 
   devDependencies: {
@@ -162,11 +169,11 @@ export const pkg = (modules: Builder.ParsedModule[]) => ({
   // VS Code-specific properties.
   // ==========================================================================
 
-  displayName: "Dance",
-  publisher: "gregoire",
+  displayName: "Ergopace",
+  publisher: "svpace",
   categories: ["Keymaps", "Other"],
   readme: "README.md",
-  icon: "assets/dance.png",
+  icon: "assets/ergopace.png",
 
   activationEvents: ["*"],
   extensionKind: ["ui", "workspace"],

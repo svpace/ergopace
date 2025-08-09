@@ -105,7 +105,7 @@ and then access the API by calling
 [`activate`](https://code.visualstudio.com/api/references/vscode-api#Extension.activate):
 
 ```js
-const { api } = await vscode.extensions.getExtension("gregoire.dance")
+const { api } = await vscode.extensions.getExtension("svpace.ergopace")
   .activate();
 ```
 

@@ -63,10 +63,10 @@ export function resolve(subpath: string) {
 export function groupTestsByParentName(toplevel: Mocha.Suite) {
   for (const test of toplevel.tests) {
     const parts = test.title.split(" > "),
-          testName = parts.pop()!,
-          suiteName = parts.join(" "),
-          suite = toplevel.suites.find((s) => s.title === suiteName)
-            ?? Mocha.Suite.create(toplevel, suiteName);
+      testName = parts.pop()!,
+      suiteName = parts.join(" "),
+      suite = toplevel.suites.find((s) => s.title === suiteName)
+        ?? Mocha.Suite.create(toplevel, suiteName);
 
     suite.addTest(test);
     test.title = testName;
@@ -80,7 +80,7 @@ export function groupTestsByParentName(toplevel: Mocha.Suite) {
  */
 export async function executeCommand(command: string, ...args: readonly any[]) {
   const extension =
-    vscode.extensions.getExtension<{ extension: Extension }>("gregoire.dance")!.exports.extension;
+    vscode.extensions.getExtension<{ extension: Extension }>("svpace.ergopace")!.exports.extension;
 
   extension.runPromiseSafely = async (f) => {
     try {
@@ -92,15 +92,15 @@ export async function executeCommand(command: string, ...args: readonly any[]) {
   };
 
   let result: unknown,
-      error: unknown;
+    error: unknown;
 
   try {
     result = await vscode.commands.executeCommand(command, ...args);
   } catch (e) {
     if (error === undefined
-        || !(e instanceof Error
-             && e.message.startsWith("Running the contributed command")
-             && e.message.endsWith("failed."))) {
+      || !(e instanceof Error
+        && e.message.startsWith("Running the contributed command")
+        && e.message.endsWith("failed."))) {
       error = e;
     }
   } finally {
@@ -112,7 +112,7 @@ export async function executeCommand(command: string, ...args: readonly any[]) {
     assert.notStrictEqual(error, undefined, "an error was expected, but no error was raised");
 
     const pattern = args[0].$expect,
-          message = "" + ((error as any)?.message ?? error);
+      message = "" + ((error as any)?.message ?? error);
 
     assert.match(
       message,
@@ -269,14 +269,14 @@ expect.addAssertion<vscode.Selection>(
 
 function stringifySelection(document: vscode.TextDocument, selection: vscode.Selection) {
   const content = document.getText(),
-        startOffset = document.offsetAt(selection.start);
+    startOffset = document.offsetAt(selection.start);
 
   if (selection.isEmpty) {
     return content.slice(0, startOffset) + "|" + content.slice(startOffset);
   }
 
   let endOffset = document.offsetAt(selection.end),
-      endString = selection.isReversed ? "<" : "|";
+    endString = selection.isReversed ? "<" : "|";
   const startString = selection.isReversed ? "|" : ">";
 
   if (selection.end.character === 0) {
@@ -345,7 +345,7 @@ export class ExpectedDocument {
     text = text.replace(/·/g, " ");
 
     const selections = [] as vscode.Selection[],
-          lines = [] as string[];
+      lines = [] as string[];
     let previousLineStart = 0;
 
     for (let line of text.split("\n")) {
@@ -353,13 +353,13 @@ export class ExpectedDocument {
 
       line = line.replace(/([|^]+) *(\d+)|(\d+) *([|^]+)/g, (match, c1, n1, n2, c2, offset) => {
         const carets = (c1 ?? c2) as string,
-              selectionIndex = +(n1 ?? n2),
-              prevSelection = selections[selectionIndex],
-              empty = carets === "|" && prevSelection === undefined,
-              start = new vscode.Position(lines.length - 1, offset),
-              end = offset + carets.length === lines[lines.length - 1].length + 1 && !empty
-                ? new vscode.Position(lines.length, 0)  // Select end of line character.
-                : new vscode.Position(lines.length - 1, offset + (empty ? 0 : carets.length));
+          selectionIndex = +(n1 ?? n2),
+          prevSelection = selections[selectionIndex],
+          empty = carets === "|" && prevSelection === undefined,
+          start = new vscode.Position(lines.length - 1, offset),
+          end = offset + carets.length === lines[lines.length - 1].length + 1 && !empty
+            ? new vscode.Position(lines.length, 0)  // Select end of line character.
+            : new vscode.Position(lines.length - 1, offset + (empty ? 0 : carets.length));
 
         if (prevSelection === undefined) {
           selections[selectionIndex] = carets[0] === "|"
@@ -393,7 +393,7 @@ export class ExpectedDocument {
   public async apply(editor: vscode.TextEditor) {
     await editor.edit((builder) => {
       const start = new vscode.Position(0, 0),
-            end = editor.document.lineAt(editor.document.lineCount - 1).rangeIncludingLineBreak.end;
+        end = editor.document.lineAt(editor.document.lineCount - 1).rangeIncludingLineBreak.end;
 
       builder.replace(new vscode.Range(start, end), this.text);
     });
@@ -450,8 +450,8 @@ export class ExpectedDocument {
     }
 
     const commonText: string[] = [message === "" ? "Selections are not as expected." : message],
-          expectedText: string[] = [],
-          actualText: string[] = [];
+      expectedText: string[] = [],
+      actualText: string[] = [];
 
     // Then, we report selections that are correct, but have the wrong index.
     for (let i = 0; i < expectedSelections.length; i++) {
@@ -488,7 +488,7 @@ export class ExpectedDocument {
 
     for (let i = 0; i < sortedExpectedSelections.length && i < sortedActualSelections.length; i++) {
       const [expectedIndex, expectedSelection] = sortedExpectedSelections[i],
-            [actualIndex, actualSelection] = sortedActualSelections[i];
+        [actualIndex, actualSelection] = sortedActualSelections[i];
 
       const error = actualIndex === expectedIndex
         ? `Selection #${actualIndex} is not as expected:`
@@ -507,8 +507,7 @@ export class ExpectedDocument {
       const [index, expectedSelection] = sortedExpectedSelections[i];
 
       expectedText.push(
-        `Missing selection #${index}:\n${
-          stringifySelection(document, expectedSelection).replace(/^(?=.)/gm, "  ")}`);
+        `Missing selection #${index}:\n${stringifySelection(document, expectedSelection).replace(/^(?=.)/gm, "  ")}`);
       actualText.push(`Missing selection #${index}:\n`);
     }
 
@@ -516,8 +515,7 @@ export class ExpectedDocument {
       const [index, actualSelection] = sortedActualSelections[i];
 
       actualText.push(
-        `Unexpected selection #${index}:\n${
-          stringifySelection(document, actualSelection).replace(/^(?=.)/gm, "  ")}`);
+        `Unexpected selection #${index}:\n${stringifySelection(document, actualSelection).replace(/^(?=.)/gm, "  ")}`);
       expectedText.push(`Unexpected selection #${index}:\n`);
     }
 

@@ -6,8 +6,8 @@ import * as fs from "fs/promises";
 import { extensionId } from "../../src/utils/constants";
 
 const version = "0.1.0",
-      preRelease = 1,
-      preReleaseVersion = `${version}-pre${preRelease}`;
+  preRelease = 1,
+  preReleaseVersion = `${version}-pre${preRelease}`;
 
 export const pkg = (modules: Builder.ParsedModule[]) => ({
 
@@ -20,11 +20,15 @@ export const pkg = (modules: Builder.ParsedModule[]) => ({
   license: "ISC",
   extensionDependencies: [extensionId],
   author: {
-    name: "Grégoire Geis",
-    email: "opensource@gregoirege.is",
+    name: "Sérgio Pace",
+    email: "opensource@svpace.is"
   },
 
   contributors: [
+    {
+      name: "Grégoire Geis",
+      email: "opensource@gregoirege.is"
+    },
     {
       name: "Rémi Lavergne",
       url: "https://github.com/Strackeror",
@@ -40,8 +44,8 @@ export const pkg = (modules: Builder.ParsedModule[]) => ({
     vscode: "^1.63.0",
   },
 
-  displayName: "Dance (Helix keybindings)",
-  publisher: "gregoire",
+  displayName: "Ergopace (Helix keybindings)",
+  publisher: "svpace",
   categories: ["Keymaps", "Other"],
   readme: "README.md",
   icon: "assets/dance.png",
@@ -108,7 +112,7 @@ export const pkg = (modules: Builder.ParsedModule[]) => ({
         },
       },
 
-    "dance.menus": {
+      "dance.menus": {
         match: {
           title: "Match",
           items: {
@@ -119,38 +123,38 @@ export const pkg = (modules: Builder.ParsedModule[]) => ({
           },
         },
 
-        object: {
-          title: "Select object...",
-          items: ((command = "dance.seek.object") => ({
-            "()": { command, args: [{ input: "\\((?#inner)\\)" }], text: "parenthesis block" },
-            "{}": { command, args: [{ input: "\\{(?#inner)\\}" }], text: "braces block" },
-            "[]": { command, args: [{ input: "\\[(?#inner)\\]" }], text: "brackets block" },
-            "<>": { command, args: [{ input: "<(?#inner)>" }], text: "angle block" },
-            '"': { command, args: [{ input: "(?#noescape)\"(?#inner)(?#noescape)\"" }], text: "double quote string" },
-            "'": { command, args: [{ input: "(?#noescape)'(?#inner)(?#noescape)'" }], text: "single quote string" },
-            "`": { command, args: [{ input: "(?#noescape)`(?#inner)(?#noescape)`" }], text: "grave quote string" },
-            "w": { command, args: [{ input: "[\\p{L}_\\d]+(?<after>[^\\S\\n]+)" }], text: "word" },
-            "W": { command, args: [{ input: "[\\S]+(?<after>[^\\S\\n]+)" }], text: "WORD" },
-            "p": { command, args: [{ input: "(?#predefined=paragraph)" }], text: "paragraph" },
-            "a": { command, args: [{ input: "(?#predefined=argument)" }], text: "argument" },
-            "!": { command, text: "custom object desc" },
-          }))(),
-        },
+      object: {
+        title: "Select object...",
+        items: ((command = "dance.seek.object") => ({
+          "()": { command, args: [{ input: "\\((?#inner)\\)" }], text: "parenthesis block" },
+          "{}": { command, args: [{ input: "\\{(?#inner)\\}" }], text: "braces block" },
+          "[]": { command, args: [{ input: "\\[(?#inner)\\]" }], text: "brackets block" },
+          "<>": { command, args: [{ input: "<(?#inner)>" }], text: "angle block" },
+          '"': { command, args: [{ input: "(?#noescape)\"(?#inner)(?#noescape)\"" }], text: "double quote string" },
+          "'": { command, args: [{ input: "(?#noescape)'(?#inner)(?#noescape)'" }], text: "single quote string" },
+          "`": { command, args: [{ input: "(?#noescape)`(?#inner)(?#noescape)`" }], text: "grave quote string" },
+          "w": { command, args: [{ input: "[\\p{L}_\\d]+(?<after>[^\\S\\n]+)" }], text: "word" },
+          "W": { command, args: [{ input: "[\\S]+(?<after>[^\\S\\n]+)" }], text: "WORD" },
+          "p": { command, args: [{ input: "(?#predefined=paragraph)" }], text: "paragraph" },
+          "a": { command, args: [{ input: "(?#predefined=argument)" }], text: "argument" },
+          "!": { command, text: "custom object desc" },
+        }))(),
+      },
 
-        view: {
-          "title": "View",
-          "items": {
-            "cz": { text: "Align view center", command: "dance.view.line", args: [{ "at": "center" }] },
-            "t": { text: "Align view top", command: "dance.view.line", args: [{ "at": "top" }] },
-            "b": { text: "Align view bottom", command: "dance.view.line", args: [{ "at": "bottom" }] },
-            "k": { text: "Scroll view up", command: "editorScroll", args: [{ "by": "line", "revealCursor": true, "to": "up" }] },
-            "j": { text: "Scroll view down", command: "editorScroll", args: [{ "by": "line", "revealCursor": true, "to": "down" }] },
-            "/": { text: "Search for regex pattern", command: "dance.search" },
-            "?": { text: "Reverse search for regex pattern", command: "dance.search.backward" },
-            "n": { text: "Select next search match", command: "dance.search.next" },
-            "N": { text: "Select previous search match", command: "dance.search.previous" },
-          },
+      view: {
+        "title": "View",
+        "items": {
+          "cz": { text: "Align view center", command: "dance.view.line", args: [{ "at": "center" }] },
+          "t": { text: "Align view top", command: "dance.view.line", args: [{ "at": "top" }] },
+          "b": { text: "Align view bottom", command: "dance.view.line", args: [{ "at": "bottom" }] },
+          "k": { text: "Scroll view up", command: "editorScroll", args: [{ "by": "line", "revealCursor": true, "to": "up" }] },
+          "j": { text: "Scroll view down", command: "editorScroll", args: [{ "by": "line", "revealCursor": true, "to": "down" }] },
+          "/": { text: "Search for regex pattern", command: "dance.search" },
+          "?": { text: "Reverse search for regex pattern", command: "dance.search.backward" },
+          "n": { text: "Select next search match", command: "dance.search.next" },
+          "N": { text: "Select previous search match", command: "dance.search.previous" },
         },
+      },
 
         goto: {
           title: "Goto",
@@ -171,7 +175,8 @@ export const pkg = (modules: Builder.ParsedModule[]) => ({
             "A": { text: "to last buffer...", command: "workbench.action.quickOpenPreviousRecentlyUsedEditorInGroup" },
             "n": { text: "to next buffer", command: "workbench.action.nextEditor" },
             "p": { text: "to previous buffer", command: "workbench.action.previousEditor" },
-            ".": { text: "to last buffer modification position", command: "dance.selections.restore", args: [{ register: " insert" }],
+            ".": {
+              text: "to last buffer modification position", command: "dance.selections.restore", args: [{ register: " insert" }],
             },
           },
         },
@@ -180,10 +185,10 @@ export const pkg = (modules: Builder.ParsedModule[]) => ({
 
     keybindings: (() => {
       const ignoredKeybindings = [],
-            keybindings = modules
-              .flatMap((module) => module.keybindings)
-              .filter((keybinding) => ["core", "helix", undefined].includes(keybinding.category))
-              .map(({ category, ...kb }) => kb);
+        keybindings = modules
+          .flatMap((module) => module.keybindings)
+          .filter((keybinding) => ["core", "helix", undefined].includes(keybinding.category))
+          .map(({ category, ...kb }) => kb);
 
       for (const mode of ["normal", "select", "insert"]) {
         for (const keybind of keybindings) {

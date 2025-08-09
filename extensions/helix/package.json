@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "license": "ISC",
   "extensionDependencies": [
-    "gregoire.dance"
+    "svpace.ergopace"
   ],
   "author": {
     "name": "Grégoire Geis",
@@ -23,8 +23,8 @@
   "engines": {
     "vscode": "^1.63.0"
   },
-  "displayName": "Dance (Helix keybindings)",
-  "publisher": "gregoire",
+  "displayName": "Ergopace (Helix keybindings)",
+  "publisher": "svpace",
   "categories": [
     "Keymaps",
     "Other"

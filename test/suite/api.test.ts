@@ -26,7 +26,7 @@ suite("API tests", function () {
     editor.options.insertSpaces = true;
     editor.options.tabSize = 2;
 
-    extension = (await vscode.extensions.getExtension("gregoire.dance")!.activate()).extension;
+    extension = (await vscode.extensions.getExtension("svpace.ergopace")!.activate()).extension;
   });
 
   this.beforeEach(() => resetNormalMode(extension));

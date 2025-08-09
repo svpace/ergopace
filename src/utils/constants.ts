@@ -1,12 +1,12 @@
 /**
  * Name of the extension, used in commands and settings.
  */
-export const extensionName = "dance";
+export const extensionName = "ergopace";
 
 /**
  * Identifier of the extension, used in the VS Code marketplace.
  */
-export const extensionId = `gregoire.${extensionName}`;
+export const extensionId = `svpace.${extensionName}`;
 
 /**
  * Keys available for binding as the system clipboard register.
